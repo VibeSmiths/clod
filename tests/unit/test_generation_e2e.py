@@ -13,7 +13,7 @@ import pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent.parent))
 
 import pytest
-from unittest.mock import patch, MagicMock, call
+from unittest.mock import patch, call
 import contextlib
 import io
 
