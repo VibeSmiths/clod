@@ -8,7 +8,6 @@ Covers: _craft_video_prompt, _build_video_workflow, _generate_video,
 import os
 import sys
 import pathlib
-import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent.parent))
 
