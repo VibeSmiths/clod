@@ -3,7 +3,6 @@ Unit tests for image generation pipeline functions (Phase 4, Plan 01).
 """
 
 import base64
-import hashlib
 import os
 import sys
 import pathlib
