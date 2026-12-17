@@ -233,9 +233,9 @@ class TestEmbeddingClassification:
 
     def test_embedder_embed_returns_384d(self, mock_onnx_session, mock_tokenizer):
         """embed() returns numpy array of shape (384,)."""
-        from intent import IntentEmbedder
+        import intent as intent_mod
 
-        embedder = IntentEmbedder.__new__(IntentEmbedder)
+        embedder = intent_mod.IntentEmbedder.__new__(intent_mod.IntentEmbedder)
         embedder._session = mock_onnx_session
         embedder._tokenizer = mock_tokenizer
         embedder._input_names = ["input_ids", "attention_mask"]
