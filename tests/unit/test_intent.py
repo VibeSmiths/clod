@@ -5,6 +5,7 @@ from unittest.mock import MagicMock, patch
 
 import numpy as np
 import pytest
+import intent as intent_mod
 
 # ---------------------------------------------------------------------------
 # Fixtures
@@ -188,7 +189,6 @@ class TestEmbeddingClassification:
         self, mock_onnx_session, mock_tokenizer, mock_route_embeddings
     ):
         """Embedding path returns a valid intent for ambiguous input."""
-        import intent as intent_mod
 
         # Set up mocked embedder
         embedder = intent_mod.IntentEmbedder.__new__(intent_mod.IntentEmbedder)
@@ -213,7 +213,6 @@ class TestEmbeddingClassification:
 
     def test_embedder_init_resolves_paths(self, tmp_path):
         """IntentEmbedder uses _get_clod_root() to find model files via _ensure_embedder."""
-        import intent as intent_mod
 
         fake_root = tmp_path
         model_dir = fake_root / "models" / "intent"
@@ -249,7 +248,6 @@ class TestEmbeddingClassification:
         self, mock_onnx_session, mock_tokenizer, mock_route_embeddings
     ):
         """When embedding similarity is low, confidence reflects actual score."""
-        import intent as intent_mod
 
         embedder = intent_mod.IntentEmbedder.__new__(intent_mod.IntentEmbedder)
         embedder._session = mock_onnx_session
